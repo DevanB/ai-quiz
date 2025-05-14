@@ -5,7 +5,10 @@ class CreateQuestions < ActiveRecord::Migration[8.0]
       t.text :content, null: false
       t.json :options, null: false
       t.string :correct_option, null: false
+      t.integer :position, null: false
       t.timestamps
+
+      t.index [ :quiz_id, :position ], unique: true
     end
   end
 end

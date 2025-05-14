@@ -12,8 +12,15 @@
 
 ActiveRecord::Schema[8.0].define(version: 2025_05_14_035816) do
   create_table "questions", force: :cascade do |t|
+    t.integer "quiz_id", null: false
+    t.text "content", null: false
+    t.json "options", null: false
+    t.string "correct_option", null: false
+    t.integer "position", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.index ["quiz_id", "position"], name: "index_questions_on_quiz_id_and_position", unique: true
+    t.index ["quiz_id"], name: "index_questions_on_quiz_id"
   end
 
   create_table "quizzes", force: :cascade do |t|
@@ -23,7 +30,17 @@ ActiveRecord::Schema[8.0].define(version: 2025_05_14_035816) do
   end
 
   create_table "responses", force: :cascade do |t|
+    t.integer "quiz_id", null: false
+    t.integer "question_id", null: false
+    t.string "selected_option", null: false
+    t.boolean "correct", default: false, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.index ["question_id"], name: "index_responses_on_question_id"
+    t.index ["quiz_id"], name: "index_responses_on_quiz_id"
   end
+
+  add_foreign_key "questions", "quizzes"
+  add_foreign_key "responses", "questions"
+  add_foreign_key "responses", "quizzes"
 end

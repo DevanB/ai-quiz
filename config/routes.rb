@@ -1,6 +1,6 @@
 Rails.application.routes.draw do
   resources :quiz, only: %i[ index show create ] do
-    resources :questions, only: [ :show ] do
+    resources :questions, only: [ :show ], param: :id do
       resources :responses, only: [ :create ]
     end
     member do
