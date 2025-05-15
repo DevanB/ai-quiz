@@ -13,7 +13,7 @@
 ActiveRecord::Schema[8.0].define(version: 2025_05_14_035816) do
   create_table "questions", force: :cascade do |t|
     t.integer "quiz_id", null: false
-    t.text "content", null: false
+    t.text "text", null: false
     t.json "options", null: false
     t.string "correct_option", null: false
     t.integer "position", null: false

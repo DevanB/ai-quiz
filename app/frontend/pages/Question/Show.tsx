@@ -29,7 +29,7 @@ export default function Show({ total_questions, question }: ShowProps) {
         Question {question.position} of {total_questions}
       </div>
 
-      <p className="text-xl font-medium text-gray-900 dark:text-white">{question.content}</p>
+      <p className="text-xl font-medium text-gray-900 dark:text-white">{question.text}</p>
 
       <form onSubmit={handleSubmit}>
         <div className="space-y-4 pt-4">

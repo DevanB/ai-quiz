@@ -33,7 +33,7 @@ class QuizController < ApplicationController
       response = @quiz.responses.find_by(question: question)
       question.as_json(only: [
         :id,
-        :content,
+        :text,
         :correct_option,
         :position
       ]).merge(response.as_json(only: [
@@ -54,17 +54,17 @@ class QuizController < ApplicationController
       # @TODO: Generate questions from AI
       [
         {
-          content: "What is the capital of France?",
+          text: "What is the capital of France?",
           options: [ "Paris", "London", "Berlin", "Madrid" ],
           correct_option: "Paris"
         },
         {
-          content: "Which planet is known as the Red Planet?",
+          text: "Which planet is known as the Red Planet?",
           options: [ "Earth", "Mars", "Jupiter", "Saturn" ],
           correct_option: "Mars"
         },
         {
-          content: "What is the square root of 16?",
+          text: "What is the square root of 16?",
           options: [ "2", "3", "4", "5" ],
           correct_option: "4"
         }

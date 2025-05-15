@@ -31,7 +31,7 @@ class QuestionsController < ApplicationController
     def serialize_question(question)
       question.as_json(only: [
         :id,
-        :content,
+        :text,
         :options,
         :position
       ])

@@ -1,6 +1,6 @@
 export interface QuestionType {
   id: number
-  content: string
+  text: string
   options: Array<string>
   correct_option: string
   position: number

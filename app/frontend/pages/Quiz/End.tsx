@@ -44,7 +44,7 @@ export default function End({ score, total_questions, questions }: EndProps) {
                 </div>
                 <div>
                   <p className="font-medium text-gray-900 dark:text-white">
-                    {question.position}. {question.content}
+                    {question.position}. {question.text}
                   </p>
                   <div className="mt-2 text-sm">
                     <p className="text-gray-500 dark:text-gray-400">

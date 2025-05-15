@@ -2,7 +2,7 @@ class Question < ApplicationRecord
   belongs_to :quiz
   has_many :responses, dependent: :destroy
 
-  validates :content, presence: true
+  validates :text, presence: true
   validates :options, presence: true
   validates :correct_option, presence: true
   validates :position, presence: true, numericality: { only_integer: true }, uniqueness: { scope: :quiz_id }
