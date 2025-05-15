@@ -1,7 +1,7 @@
+import { initializeTheme } from '@/hooks/useAppearance'
 import { createInertiaApp } from '@inertiajs/react'
 import { createElement, ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
-import { initializeTheme } from '../hooks/useAppearance'
 
 // Temporary type definition, until @inertiajs/react provides one
 type ResolvedComponent = {
@@ -10,15 +10,7 @@ type ResolvedComponent = {
 }
 
 createInertiaApp({
-  // Set default page title
-  // see https://inertia-rails.dev/guide/title-and-meta
-  //
-  // title: title => title ? `${title} - App` : 'App',
-
-  // Disable progress bar
-  //
-  // see https://inertia-rails.dev/guide/progress-indicators
-  // progress: false,
+  title: title => title ? `${title} :: AI Quiz` : 'AI Quiz',
 
   resolve: (name) => {
     const pages = import.meta.glob<ResolvedComponent>('../pages/**/*.tsx', {
@@ -28,12 +20,6 @@ createInertiaApp({
     if (!page) {
       console.error(`Missing Inertia page component: '${name}.tsx'`)
     }
-
-    // To use a default layout, import the Layout component
-    // and use the following line.
-    // see https://inertia-rails.dev/guide/pages#default-layouts
-    //
-    // page.default.layout ||= (page) => createElement(Layout, null, page)
 
     return page
   },

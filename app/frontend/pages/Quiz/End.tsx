@@ -18,7 +18,7 @@ interface EndProps {
 export default function End({ score, total_questions, questions }: EndProps) {
   const { width, height } = useWindowSize();
   return (
-    <AppLayout title="End :: AI Quiz">
+    <AppLayout title="End">
       <Confetti
         width={width}
         height={height}

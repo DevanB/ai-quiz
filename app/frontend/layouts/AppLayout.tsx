@@ -4,7 +4,7 @@ import { Head, usePage } from '@inertiajs/react';
 import { useEffect } from 'react';
 import { toast } from 'sonner';
 
-export default function AppLayout({ children, title }: { children: React.ReactNode; title: string; }) {
+export default function AppLayout({ children, title }: { children: React.ReactNode; title?: string; }) {
   const { flash } = usePage<SharedData>().props;
 
   useEffect(() => {

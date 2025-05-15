@@ -24,7 +24,7 @@ export default function Show({ total_questions, question }: ShowProps) {
   }
 
   return (
-    <AppLayout title={`Question #${question.position} :: AI Quiz`}>
+    <AppLayout title={`Question #${question.position}`}>
       <div className="text-sm font-medium text-gray-500 dark:text-gray-400">
         Question {question.position} of {total_questions}
       </div>

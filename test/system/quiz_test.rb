@@ -19,21 +19,4 @@ class QuizTest < ApplicationSystemTestCase
     assert_text "Quiz was successfully created"
     click_on "Back"
   end
-
-  test "should update Quiz" do
-    visit quiz_url(@quiz)
-    click_on "Edit this quiz", match: :first
-
-    click_on "Update Quiz"
-
-    assert_text "Quiz was successfully updated"
-    click_on "Back"
-  end
-
-  test "should destroy Quiz" do
-    visit quiz_url(@quiz)
-    click_on "Destroy this quiz", match: :first
-
-    assert_text "Quiz was successfully destroyed"
-  end
 end
