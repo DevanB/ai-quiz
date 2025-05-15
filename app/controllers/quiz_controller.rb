@@ -54,13 +54,13 @@ class QuizController < ApplicationController
       client = OpenAI::Client.new
 
       prompt = <<~PROMPT
-        Create 5 trivia questions. Each question should be a JSON object with the following format:
+        Create 3 trivia questions. Each question should be a JSON object with the following format:
         {
           "text": "What is the capital of France?",
           "options": ["Paris", "London", "Berlin", "Madrid"],
           "correct_option": "Paris"
         }
-        Return all 5 questions as a **single valid JSON array**.
+        Return all 3 questions as a **single valid JSON array**.
         Do not include any additional text or formatting outside of the JSON array.
         Ensure that the options are diverse, and the correct_option is always one of the options.
       PROMPT
@@ -79,13 +79,11 @@ class QuizController < ApplicationController
       raw_questions = response.dig("choices", 0, "message", "content")
       unless raw_questions
         Rails.logger.error("OpenAI API Response: Missing 'choices[0].message.content': #{response.inspect}")
-        raise StandardError, "OpenAI response structure is invalid or incomplete."
+        return fallback_questions
       end
 
       begin
         parsed_questions = JSON.parse(raw_questions)
-        puts parsed_questions
-
         unless parsed_questions.is_a?(Array) && parsed_questions.all? { |q| q.is_a?(Hash) }
           raise StandardError, "Invalid structure: Expected an array of hashes, but got #{parsed_questions.inspect}"
         end
@@ -100,15 +98,35 @@ class QuizController < ApplicationController
 
       rescue JSON::ParserError => e
         Rails.logger.error("JSON Parsing Error: #{e.message}")
-        raise StandardError, "Failed to parse OpenAI response as JSON"
+        fallback_questions
       rescue StandardError => e
         Rails.logger.error("OpenAI API Error: #{e.message}")
-        raise e
+        fallback_questions
       end
     end
 
     def set_quiz
       @quiz = Quiz.find(params[:id])
       redirect_to quiz_index_url, alert: "Quiz not found." unless @quiz
+    end
+
+    def fallback_questions
+      [
+        {
+          content: "What is the capital of France?",
+          options: [ "Paris", "London", "Berlin", "Madrid" ],
+          correct_option: "Paris"
+        },
+        {
+          content: "Which planet is known as the Red Planet?",
+          options: [ "Earth", "Mars", "Jupiter", "Saturn" ],
+          correct_option: "Mars"
+        },
+        {
+          content: "What is the square root of 16?",
+          options: [ "2", "3", "4", "5" ],
+          correct_option: "4"
+        }
+      ]
     end
 end
