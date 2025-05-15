@@ -1,9 +1,11 @@
 import { Link } from '@inertiajs/react'
+import { CheckCircle, XCircle } from "lucide-react"
+import Confetti from 'react-confetti'
+import { useWindowSize } from 'react-use'
 import { Button } from '@/components/ui/button'
 import AppLayout from '@/layouts/AppLayout'
 import { QuestionType } from '../Question/types'
 import { ResponseType } from '../Response/types'
-import { CheckCircle, XCircle } from "lucide-react"
 
 interface QuestionAnswerType extends QuestionType, ResponseType { }
 
@@ -14,8 +16,16 @@ interface EndProps {
 }
 
 export default function End({ score, total_questions, questions }: EndProps) {
+  const { width, height } = useWindowSize();
   return (
     <AppLayout title="End :: AI Quiz">
+      <Confetti
+        width={width}
+        height={height}
+        run={(score / total_questions) * 100 > 60}
+        recycle={false}
+        numberOfPieces={400}
+      />
       <h1 className="text-3xl font-bold tracking-tight text-gray-900 dark:text-white">
         You Scored {score} out of {total_questions}
       </h1>
