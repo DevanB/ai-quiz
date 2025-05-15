@@ -51,24 +51,60 @@ class QuizController < ApplicationController
 
   private
     def generate_questions
-      # @TODO: Generate questions from AI
-      [
+      client = OpenAI::Client.new
+
+      prompt = <<~PROMPT
+        Create 5 trivia questions. Each question should be a JSON object with the following format:
         {
-          text: "What is the capital of France?",
-          options: [ "Paris", "London", "Berlin", "Madrid" ],
-          correct_option: "Paris"
-        },
-        {
-          text: "Which planet is known as the Red Planet?",
-          options: [ "Earth", "Mars", "Jupiter", "Saturn" ],
-          correct_option: "Mars"
-        },
-        {
-          text: "What is the square root of 16?",
-          options: [ "2", "3", "4", "5" ],
-          correct_option: "4"
+          "text": "What is the capital of France?",
+          "options": ["Paris", "London", "Berlin", "Madrid"],
+          "correct_option": "Paris"
         }
-      ]
+        Return all 5 questions as a **single valid JSON array**.
+        Do not include any additional text or formatting outside of the JSON array.
+        Ensure that the options are diverse, and the correct_option is always one of the options.
+      PROMPT
+
+      response = client.chat(
+        parameters: {
+          model: "gpt-3.5-turbo", # using an older model for speed primarily
+          messages: [
+            { role: "system", content: "You are a trivia question generator." },
+            { role: "user", content: prompt }
+          ],
+          temperature: 0.7
+        }
+      )
+
+      raw_questions = response.dig("choices", 0, "message", "content")
+      unless raw_questions
+        Rails.logger.error("OpenAI API Response: Missing 'choices[0].message.content': #{response.inspect}")
+        raise StandardError, "OpenAI response structure is invalid or incomplete."
+      end
+
+      begin
+        parsed_questions = JSON.parse(raw_questions)
+        puts parsed_questions
+
+        unless parsed_questions.is_a?(Array) && parsed_questions.all? { |q| q.is_a?(Hash) }
+          raise StandardError, "Invalid structure: Expected an array of hashes, but got #{parsed_questions.inspect}"
+        end
+
+        parsed_questions.map do |question|
+          {
+            text: question["text"],
+            options: question["options"],
+            correct_option: question["correct_option"]
+          }
+        end
+
+      rescue JSON::ParserError => e
+        Rails.logger.error("JSON Parsing Error: #{e.message}")
+        raise StandardError, "Failed to parse OpenAI response as JSON"
+      rescue StandardError => e
+        Rails.logger.error("OpenAI API Error: #{e.message}")
+        raise e
+      end
     end
 
     def set_quiz

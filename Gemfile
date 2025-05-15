@@ -43,6 +43,8 @@ group :development, :test do
 
   # Omakase Ruby styling [https://github.com/rails/rubocop-rails-omakase/]
   gem "rubocop-rails-omakase", require: false
+
+  gem "dotenv-rails"
 end
 
 group :development do
@@ -59,3 +61,5 @@ end
 gem "inertia_rails", "~> 3.8"
 
 gem "vite_rails", "~> 3.0"
+
+gem "ruby-openai"
